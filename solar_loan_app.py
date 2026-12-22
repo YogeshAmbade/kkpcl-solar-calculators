@@ -48,7 +48,7 @@ with title_col:
     st.markdown("""
     <div style="padding-top: 4px;">
         <h3 style="margin: 0; color: #1b5e20; font-weight: 800;">KUTUMBAKAM KRISHAK PRODUCER COMPANY LTD.</h3>
-        <p style="margin: 2px 0 0 0; color: #444; font-size: 0.92rem;"><b>Authorized Solar Financing & PM-Surya Ghar Facilitation Desk</b></p>
+        <p style="margin: 2px 0 0 0; color: #444; font-size: 0.92rem;"><b>PM-Surya Ghar Subsidy & Bank Loan Guidance Desk</b></p>
         <p style="margin: 4px 0 0 0; color: #d84315; font-size: 0.95rem; font-weight: bold;">📞 संपर्क सूत्र: Yogesh Ambade (+91-7828856009) | मोहला, छत्तीसगढ़</p>
     </div>
     """, unsafe_allow_html=True)
@@ -98,6 +98,7 @@ st.markdown("---")
 st.markdown("""
 <div style="text-align: center; color: #333; font-size: 0.9rem;">
     <b>🏢 Kutumbakam Krishak Producer Company Limited (KKPCL)</b><br>
-    📞 संपर्क करें: <b>Yogesh Ambade (+91-7828856009)</b> | मोहला, छत्तीसगढ़
+    📞 संपर्क करें: <b>Yogesh Ambade (+91-7828856009)</b> | मोहला, छत्तीसगढ़<br>
+    <span style="font-size: 0.78rem; color: #666;">*नोट: यह कैलकुलेटर केवल अनुमानित सब्सिडी एवं बैंक EMI की जानकारी के लिए है।</span>
 </div>
 """, unsafe_allow_html=True)
