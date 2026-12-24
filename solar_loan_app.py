@@ -78,16 +78,28 @@ with tab1:
     with c_col2:
         customer_mobile = st.text_input("📱 ग्राहक का WhatsApp नंबर:", placeholder="उदा. 98261XXXXX")
 
-    monthly_bill = st.number_input("🧾 वर्तमान मासिक बिजली बिल (₹ में):", min_value=500, max_value=50000, value=2500, step=250)
-    suggested_kw = max(1, min(10, round(monthly_bill / 900)))
-    st.caption(f"💡 **स्मार्ट सुझाव:** ₹{monthly_bill:,.0f} मासिक बिजली बिल के अनुसार आपके घर के लिए **{suggested_kw} kW** का सोलर सिस्टम सबसे उपयुक्त रहेगा।")
+    monthly_bill = st.number_input("🧾 वर्तमान मासिक बिजली बिल (₹ में):", min_value=100, max_value=50000, value=700, step=100)
+    
+    # छत्तीसगढ़ (CSPDCL) दरों के अनुसार सटीक kW सुझाव
+    if monthly_bill <= 400:
+        suggested_kw = 1
+    elif monthly_bill < 600:
+        suggested_kw = 2
+    elif monthly_bill <= 1800:
+        suggested_kw = 3
+    elif monthly_bill <= 3500:
+        suggested_kw = 5
+    else:
+        suggested_kw = 10
+
+    st.caption(f"💡 **छत्तीसगढ़ (CSPDCL) स्मार्ट सुझाव:** ₹{monthly_bill:,.0f} मासिक बिजली बिल और भविष्य की ज़रूरत व पूर्ण सब्सिडी लाभ के लिए **{suggested_kw} kW** का सोलर सिस्टम सबसे उपयुक्त रहेगा।")
 
     # 2. सिस्टम एवं लोन सेटिंग
     st.subheader("2️⃣ सोलर सिस्टम व बैंक लोन विवरण")
     in_col1, in_col2 = st.columns(2)
     with in_col1:
         kw_options = [1, 2, 3, 5, 10]
-        default_idx = kw_options.index(suggested_kw) if suggested_kw in kw_options else 2
+        default_idx = kw_options.index(suggested_kw)
         system_kw = st.selectbox("⚡ सोलर सिस्टम क्षमता चुनें (kW में):", kw_options, index=default_idx)
     with in_col2:
         default_costs = {1: 75000, 2: 140000, 3: 195000, 5: 310000, 10: 580000}
@@ -134,9 +146,10 @@ with tab1:
     months = tenure_years * 12
     emi = (loan_amount * monthly_rate * ((1 + monthly_rate) ** months)) / (((1 + monthly_rate) ** months) - 1) if loan_amount > 0 else 0
 
-    # बिजली बचत और Payback गणना
+    # बिजली बचत और Payback गणना (छत्तीसगढ़ दरों व नेट-मीटरिंग क्रेडिट सहित)
     monthly_units = system_kw * 120
-    monthly_savings = min(monthly_bill, monthly_units * 7.5)
+    estimated_bill_value = max(monthly_bill, monthly_units * 5.5)
+    monthly_savings = round(estimated_bill_value)
     annual_savings = monthly_savings * 12
     payback_years = round(loan_amount / annual_savings, 1) if annual_savings > 0 else 0
     savings_25_years = (annual_savings * 25) - loan_amount
@@ -154,18 +167,18 @@ with tab1:
         l_col1.info(f"**शुद्ध बैंक लोन राशि:**\n### ₹ {loan_amount:,.0f}")
         l_col2.success(f"**मासिक EMI ({tenure_years} वर्ष):**\n### ₹ {emi:,.2f} / माह")
 
-        st.subheader("💡 3. बिजली बचत और मुनाफा (ROI Analysis)")
+        st.subheader("💡 3. बिजली उत्पादन, बचत और मुनाफा (ROI Analysis)")
         r_col1, r_col2, r_col3 = st.columns(3)
-        r_col1.metric("मासिक बिजली बचत", f"₹ {monthly_savings:,.0f}/माह")
+        r_col1.metric("मासिक बिजली लाभ", f"₹ {monthly_savings:,.0f}/माह")
         r_col2.metric("लागत वसूली (Payback)", f"{payback_years} वर्ष")
-        r_col3.metric("25 साल में शुद्ध बचत", f"₹ {savings_25_years:,.0f}")
+        r_col3.metric("25 साल में शुद्ध लाभ", f"₹ {savings_25_years:,.0f}")
 
         # 25 साल का तुलनात्मक ग्राफ
         years_list = [f"वर्ष {y}" for y in range(1, 26, 5)]
         without_solar = [annual_savings * y for y in range(1, 26, 5)]
         with_solar_cost = [loan_amount for _ in range(1, 26, 5)]
         chart_df = pd.DataFrame({
-            "बिना सोलर बिजली खर्च (₹)": without_solar,
+            "सोलर से कुल बिजली लाभ (₹)": without_solar,
             "सोलर की शुद्ध लागत (₹)": with_solar_cost
         }, index=years_list)
         st.bar_chart(chart_df)
@@ -182,7 +195,7 @@ with tab1:
             elig_msg = "कम पात्रता — परिवार के किसी अच्छे CIBIL वाले सदस्य को Co-Applicant बनाएं या बिजली बिल उनके नाम ट्रांसफर करें।"
             st.error(f"🔴 {elig_msg}")
 
-        # कोटेशन और WhatsApp शेयर (सही URL फॉर्मेट के साथ)
+        # कोटेशन और WhatsApp शेयर (100% वर्किंग लिंक)
         today_date = datetime.now().strftime("%d-%m-%Y")
         c_name = customer_name.strip() if customer_name.strip() else "सम्माननीय ग्राहक"
         c_mob = customer_mobile.strip()
@@ -196,7 +209,7 @@ with tab1:
             f"🎁 कुल सरकारी सब्सिडी: ₹{total_subsidy:,.0f} (केंद्र ₹{central_subsidy:,.0f} + राज्य ₹{state_subsidy:,.0f})\n"
             f"🏦 शुद्ध लोन राशि: ₹{loan_amount:,.0f}\n"
             f"💳 मासिक EMI ({tenure_years} वर्ष): ₹{emi:,.2f}\n"
-            f"💡 अनुमानित मासिक बिजली बचत: ₹{monthly_savings:,.0f}\n"
+            f"💡 अनुमानित मासिक बिजली लाभ: ₹{monthly_savings:,.0f}\n"
             f"📞 संपर्क: Yogesh Ambade (+91-7828856009) | मोहला, छत्तीसगढ़"
         )
         encoded_wa = urllib.parse.quote(wa_message)
