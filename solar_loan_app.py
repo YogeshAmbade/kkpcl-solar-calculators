@@ -67,7 +67,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # 3 मुख्य टैब्स (Tabs)
-tab1, tab2, tab3 = st.tabs(["🧮 सोलर व EMI कैलकुलेटर", "📋 आवश्यक दस्तावेज़ व बैंक दरें", "🚀 योजना के 6 चरण"])
+tab1, tab2, tab3 = st.tabs(["🧮 सोलर व EMI कैलकुलेटर", "📋 आवश्यक दस्तावेज़", "🚀 योजना के 6 चरण"])
 
 with tab1:
     # 1. ग्राहक विवरण
@@ -146,7 +146,7 @@ with tab1:
     months = tenure_years * 12
     emi = (loan_amount * monthly_rate * ((1 + monthly_rate) ** months)) / (((1 + monthly_rate) ** months) - 1) if loan_amount > 0 else 0
 
-    # बिजली बचत और Payback गणना (छत्तीसगढ़ दरों व नेट-मीटरिंग क्रेडिट सहित)
+    # बिजली बचत और Payback गणना
     monthly_units = system_kw * 120
     estimated_bill_value = max(monthly_bill, monthly_units * 5.5)
     monthly_savings = round(estimated_bill_value)
@@ -195,7 +195,7 @@ with tab1:
             elig_msg = "कम पात्रता — परिवार के किसी अच्छे CIBIL वाले सदस्य को Co-Applicant बनाएं या बिजली बिल उनके नाम ट्रांसफर करें।"
             st.error(f"🔴 {elig_msg}")
 
-        # कोटेशन और WhatsApp शेयर (100% वर्किंग लिंक)
+        # कोटेशन और WhatsApp शेयर
         today_date = datetime.now().strftime("%d-%m-%Y")
         c_name = customer_name.strip() if customer_name.strip() else "सम्माननीय ग्राहक"
         c_mob = customer_mobile.strip()
@@ -276,15 +276,6 @@ with tab2:
             mime="text/plain",
             use_container_width=True
         )
-
-    st.divider()
-    st.subheader("🏦 प्रमुख बैंकों की अनुमानित ब्याज दर (PM-सूर्य घर)")
-    bank_data = pd.DataFrame({
-        "बैंक का नाम": ["State Bank of India (SBI)", "Punjab National Bank (PNB)", "Union Bank of India", "Bank of Baroda", "Central Bank of India"],
-        "अनुमानित ब्याज दर (3 kW तक)": ["7.00% प्रति वर्ष", "7.00% प्रति वर्ष", "7.00% प्रति वर्ष", "7.15% प्रति वर्ष", "7.00% प्रति वर्ष"],
-        "गारंटी / सिक्योरिटी": ["बिना गारंटी (Collateral-Free)", "बिना गारंटी (Collateral-Free)", "बिना गारंटी (Collateral-Free)", "बिना गारंटी (Collateral-Free)", "बिना गारंटी (Collateral-Free)"]
-    })
-    st.table(bank_data)
 
 with tab3:
     st.subheader("🚀 PM-सूर्य घर योजना: आवेदन से सब्सिडी तक के 6 चरण")
