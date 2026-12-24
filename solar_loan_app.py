@@ -182,7 +182,7 @@ with tab1:
             elig_msg = "कम पात्रता — परिवार के किसी अच्छे CIBIL वाले सदस्य को Co-Applicant बनाएं या बिजली बिल उनके नाम ट्रांसफर करें।"
             st.error(f"🔴 {elig_msg}")
 
-        # कोटेशन और WhatsApp शेयर
+        # कोटेशन और WhatsApp शेयर (सही URL फॉर्मेट के साथ)
         today_date = datetime.now().strftime("%d-%m-%Y")
         c_name = customer_name.strip() if customer_name.strip() else "सम्माननीय ग्राहक"
         c_mob = customer_mobile.strip()
@@ -202,9 +202,9 @@ with tab1:
         encoded_wa = urllib.parse.quote(wa_message)
         clean_phone = "".join(filter(str.isdigit, c_mob))
         if len(clean_phone) == 10:
-            wa_url = f"https://wa.me{clean_phone}?text={encoded_wa}"
+            wa_url = f"https://whatsapp.com{clean_phone}&text={encoded_wa}"
         else:
-            wa_url = f"https://wa.me{encoded_wa}"
+            wa_url = f"https://whatsapp.com{encoded_wa}"
 
         dl_col1, dl_col2 = st.columns(2)
         with dl_col1:
@@ -234,7 +234,7 @@ with tab2:
     st.checkbox("📑 **पिछले 6 महीने का बैंक स्टेटमेंट (Bank Statement)**")
     st.checkbox("📑 **आय प्रमाण (Income Proof):** पिछले 2 साल का ITR (व्यवसायी हेतु) या सैलरी स्लिप / फॉर्म-16 (नौकरीपेशा हेतु)")
 
-    # ग्राहक को WhatsApp पर दस्तावेज़ लिस्ट भेजने का बटन
+    # ग्राहक को WhatsApp पर दस्तावेज़ लिस्ट भेजने और डाउनलोड करने के बटन
     doc_wa_text = (
         "*📋 PM सूर्य घर योजना एवं बैंक लोन हेतु आवश्यक दस्तावेज़ (KKPCL)*\n\n"
         "*1. अनिवार्य दस्तावेज़ (सभी के लिए):*\n"
@@ -250,7 +250,19 @@ with tab2:
         "📞 संपर्क: Yogesh Ambade (+91-7828856009) | KKPCL मोहला, छत्तीसगढ़"
     )
     encoded_doc_wa = urllib.parse.quote(doc_wa_text)
-    st.link_button("📲 ग्राहक को दस्तावेज़ सूची WhatsApp पर भेजें", f"https://wa.me{encoded_doc_wa}", use_container_width=True)
+    doc_wa_url = f"https://whatsapp.com{encoded_doc_wa}"
+
+    d_btn1, d_btn2 = st.columns(2)
+    with d_btn1:
+        st.link_button("📲 WhatsApp पर दस्तावेज़ सूची भेजें", doc_wa_url, use_container_width=True)
+    with d_btn2:
+        st.download_button(
+            label="📥 दस्तावेज़ सूची डाउनलोड करें",
+            data=doc_wa_text.replace("*", ""),
+            file_name="PM_Surya_Ghar_Documents_KKPCL.txt",
+            mime="text/plain",
+            use_container_width=True
+        )
 
     st.divider()
     st.subheader("🏦 प्रमुख बैंकों की अनुमानित ब्याज दर (PM-सूर्य घर)")
