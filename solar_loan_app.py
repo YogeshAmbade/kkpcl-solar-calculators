@@ -213,7 +213,7 @@ with tab1:
             elig_msg = "कम पात्रता — परिवार के किसी अच्छे CIBIL वाले सदस्य को Co-Applicant बनाएं या बिजली बिल उनके नाम ट्रांसफर करें।"
             st.error(f"🔴 {elig_msg}")
 
-        # कोटेशन और डायरेक्ट WhatsApp HTML बटन
+        # कोटेशन और डायरेक्ट WhatsApp HTML बटन (सही URL पाथ के साथ)
         today_date = datetime.now().strftime("%d-%m-%Y")
         c_name = customer_name.strip() if customer_name.strip() else "सम्माननीय ग्राहक"
         c_mob = customer_mobile.strip()
@@ -232,10 +232,12 @@ with tab1:
         )
         encoded_wa = urllib.parse.quote(wa_message)
         clean_phone = "".join(filter(str.isdigit, c_mob))
+        
+        wa_base = "https://whatsapp.com"
         if len(clean_phone) == 10:
-            wa_url = f"https://whatsapp.com{clean_phone}&text={encoded_wa}"
+            wa_url = f"{wa_base}?phone=91{clean_phone}&text={encoded_wa}"
         else:
-            wa_url = f"https://whatsapp.com{encoded_wa}"
+            wa_url = f"{wa_base}?text={encoded_wa}"
 
         dl_col1, dl_col2 = st.columns(2)
         with dl_col1:
