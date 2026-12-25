@@ -38,6 +38,24 @@ div.stButton > button:first-child {
     padding: 0.65rem;
     font-size: 1.05rem;
 }
+.wa-btn {
+    display: inline-block;
+    width: 100%;
+    background-color: #25D366;
+    color: white !important;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 10px;
+    text-decoration: none !important;
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+    margin-bottom: 10px;
+}
+.wa-btn:hover {
+    background-color: #1ebe57;
+    color: white !important;
+}
 </style>
 """
 st.markdown(page_bg, unsafe_allow_html=True)
@@ -129,7 +147,7 @@ with tab1:
         )
     with cb_col2:
         st.markdown("<br>", unsafe_allow_html=True)
-        st.link_button("🌐 फ्री CIBIL देखें", "https://cibil.com")
+        st.markdown('<a href="https://cibil.com" target="_blank" style="display:inline-block; width:100%; background:#1565c0; color:white; text-align:center; padding:8px; border-radius:8px; text-decoration:none; font-weight:bold;">🌐 फ्री CIBIL देखें</a>', unsafe_allow_html=True)
 
     # गणना (Calculations)
     if system_kw == 1:
@@ -195,7 +213,7 @@ with tab1:
             elig_msg = "कम पात्रता — परिवार के किसी अच्छे CIBIL वाले सदस्य को Co-Applicant बनाएं या बिजली बिल उनके नाम ट्रांसफर करें।"
             st.error(f"🔴 {elig_msg}")
 
-        # कोटेशन और WhatsApp शेयर
+        # कोटेशन और डायरेक्ट WhatsApp HTML बटन
         today_date = datetime.now().strftime("%d-%m-%Y")
         c_name = customer_name.strip() if customer_name.strip() else "सम्माननीय ग्राहक"
         c_mob = customer_mobile.strip()
@@ -221,7 +239,7 @@ with tab1:
 
         dl_col1, dl_col2 = st.columns(2)
         with dl_col1:
-            st.link_button("📲 ग्राहक को WhatsApp पर भेजें", wa_url, use_container_width=True)
+            st.markdown(f'<a href="{wa_url}" target="_blank" class="wa-btn">📲 ग्राहक को WhatsApp पर भेजें</a>', unsafe_allow_html=True)
         with dl_col2:
             st.download_button(
                 label="📥 कोटेशन स्लिप डाउनलोड करें",
@@ -267,7 +285,7 @@ with tab2:
 
     d_btn1, d_btn2 = st.columns(2)
     with d_btn1:
-        st.link_button("📲 WhatsApp पर दस्तावेज़ सूची भेजें", doc_wa_url, use_container_width=True)
+        st.markdown(f'<a href="{doc_wa_url}" target="_blank" class="wa-btn">📲 WhatsApp पर दस्तावेज़ सूची भेजें</a>', unsafe_allow_html=True)
     with d_btn2:
         st.download_button(
             label="📥 दस्तावेज़ सूची डाउनलोड करें",
